@@ -737,7 +737,7 @@ void MainWindow::updateToolbarForMode()
             ? QString()
             : (authors
                 ? QStringLiteral("搜索姓名、性别、单位、Email、研究领域")
-                : QStringLiteral("搜索标题、关键词、作者")));
+                : QStringLiteral("搜索标题、关键词、作者、出版物")));
         m_searchEdit->setEnabled(!pubs);
     }
     if (m_sourceToolBar) {
@@ -913,9 +913,12 @@ std::vector<Paper> MainWindow::filterPapers(const std::vector<Paper> &papers, co
         const QString title = QString::fromStdString(paper.getTitle());
         const QString keywords = paperKeywordsText(paper);
         const QString authors = paperAuthorsText(paper);
+        const QString sourceName = QString::fromStdString(
+            LibraryManager::getInstance().getSourceName(paper.getSourceId()));
         if (title.contains(trimmed, Qt::CaseInsensitive) ||
             keywords.contains(trimmed, Qt::CaseInsensitive) ||
-            authors.contains(trimmed, Qt::CaseInsensitive)) {
+            authors.contains(trimmed, Qt::CaseInsensitive) ||
+            sourceName.contains(trimmed, Qt::CaseInsensitive)) {
             filtered.push_back(paper);
         }
     }
